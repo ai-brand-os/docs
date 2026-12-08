@@ -256,15 +256,17 @@ Understanding is indispensable.
 
 # Positioning Statement
 
-For businesses that rely on AI for marketing,
+> For businesses that rely on AI for marketing,
+>
+> AI Brand OS is a Brand Intelligence Platform
+>
+> that permanently understands the business,
+>
+> organizes brand knowledge,
+>
+> and provides context-aware intelligence for every marketing workflow.
 
-AI Brand OS is a Brand Intelligence Platform
-
-that permanently understands the business,
-
-organizes brand knowledge,
-
-and provides context-aware intelligence for every marketing workflow.
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 Unlike AI writing tools,
 
@@ -557,6 +559,8 @@ If they describe AI Brand OS as:
 
 "An AI that permanently understands my business."
 
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
+
 then positioning is successful.
 
 If they describe it as:
@@ -815,13 +819,17 @@ Build the world's most trusted AI understanding layer for businesses.
 
 # External Promise
 
-Your AI will never start from zero again.
+“Your AI will never start from zero again.”
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 ---
 
 # Positioning Summary
 
-AI Brand OS is the AI that permanently understands your business.
+“AI Brand OS is the AI that permanently understands your business.”
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 It is intended to retain approved knowledge and structure context for scoped AI work; improvement must be measured, and broader marketing workflows remain future.
 
@@ -910,6 +918,8 @@ Until Product-Market Fit is achieved.
 A successful positioning should enable a customer to describe the product in one sentence:
 
 "AI Brand OS is the AI that permanently understands my business."
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 If customers describe it as an AI writer or ChatGPT alternative, positioning has failed.
 
@@ -1067,7 +1077,9 @@ If it improves none of them, it should not be released.
 
 # Final Positioning Statement
 
-AI Brand OS is building the AI that permanently understands a business.
+“AI Brand OS is building the AI that permanently understands a business.”
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 Every future product, feature and engineering decision exists to reinforce that single promise.
 

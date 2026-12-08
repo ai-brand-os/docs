@@ -34,6 +34,12 @@ Import admission/active-job boundary: Proposed — Pending Founder Approval; ful
 
 Dedicated versus embedded post-onboarding UI: Proposed — Pending Founder Approval; full options/evidence are in the Founder decision table above.
 
+### D-ROUTE-01
+
+**Status:** Proposed — Pending Founder Approval. **Accountable role:** Founder, with Product and Architecture/Frontend input. Open question recorded 2026-12-08. Decision date unrecorded.
+
+The [2026-07-15 Execution log](BIBLE/04_EXECUTION_BIBLE.md#2026-07-15) records a locale-prefixed route shape, while the [MVP scope](MVP_SCOPE.md) defers multilingual management. The [API routing convention](domain/05_API_DESIGN.md#frontend-routing-convention) separates UI locale from output language and tenant authorization. Choose between retaining `[local]` for UI routing only and dropping it from MVP routes until localisation is in scope. The conservative recommendation is to drop the segment to avoid an unneeded URL dependency. Frontend route and deep-link design depend on this choice. Either option preserves server authorization and the single Organization, Brand and confirmed `primaryLanguage` per MVP account.
+
 ## Preserved evidence-based decisions and remaining review ownership
 
 | Decision ID | Description / linked requirements | Options | Recommended default / recorded choice | Rationale | Approver | Status | Dependencies | Date |

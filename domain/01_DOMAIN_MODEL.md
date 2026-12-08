@@ -232,15 +232,15 @@ All other business entities belong to exactly one Organization.
 
 ## Owns
 
-- Brand Voice
 - Products
 - Services
 - Audiences
 - Campaigns
 - Content
 - Assets
-- Knowledge
 - Documents
+
+Brand owns Brand Voice and Knowledge as their aggregate root in the [Business Ontology](03_BUSINESS_ONTOLOGY.md).
 
 ---
 
@@ -480,12 +480,12 @@ Each entity has one authoritative owner.
 | Service      | Organization                 |
 | Audience     | Organization                 |
 | Persona      | Organization                 |
-| Brand Voice  | Organization                 |
+| Brand Voice  | Brand                        |
 | Content      | Organization                 |
 | Campaign     | Organization                 |
 | Asset        | Organization                 |
 | Document     | Organization                 |
-| Knowledge    | Knowledge Management Service |
+| Knowledge    | Knowledge Management Service (aggregate root: Brand) |
 | Competitor   | Organization                 |
 | Channel      | Organization                 |
 | Brand        | Organization                 |

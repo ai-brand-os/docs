@@ -366,6 +366,10 @@ Defines:
 - Functional requirements, business rules, edge cases
 - Explicit MVP deferral list, matching upstream service specs
 
+## Version 1.1.0
+
+- Approval audit working revision from the 2026-10-13 audit. D-IMP-01/02/03 remain pending Founder approval, and Engineering sign-off is blocked.
+
 ---
 
 ## Approval restoration criteria

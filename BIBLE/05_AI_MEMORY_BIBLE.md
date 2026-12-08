@@ -93,7 +93,9 @@ This vision should never influence MVP scope.
 
 Validate one assumption only:
 
-Businesses will pay for an AI that permanently understands their brand and generates consistent marketing content.
+“Businesses will pay for an AI that permanently understands their brand and generates consistent marketing content.”
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 ---
 
@@ -249,7 +251,7 @@ Vector Database
 
 Storage
 
-- Cloudflare R2
+- Private S3-compatible object storage; Cloudflare R2 is the proposed vendor behind an adapter ([ADR-010](../domain/09_LEAN_MVP_ARCHITECTURE_ADR.md)).
 
 Architecture
 
@@ -354,23 +356,23 @@ Completed
 - Product Vision finalized
 - MVP Strategy finalized
 - Beachhead Market selected
-- Product Positioning finalized
+- Product Positioning documented; customer validation pending
 - Brand Brain selected as the foundation
 - Publishing removed from MVP
 - Product Discovery
 - Market Research
 - Competitor Analysis
 - Domain Model (`domain/01_DOMAIN_MODEL.md`)
-- AI Workspace PRD (approved)
+- AI Workspace PRD — historical baseline recorded; current integrated Engineering review pending
 - Brand Brain PRD (drafted, pending Founder approval)
 - Ingestion Service, Document Processing Service, Knowledge Extraction Service, Knowledge Management Service, Context Engine, AI Orchestrator — all six Core Domain service specs
 - Business Ontology (`domain/03_BUSINESS_ONTOLOGY.md`) — drafted, resolves prior gap where Knowledge Extraction/Management referenced an undefined ontology
 - Artifact Model (`domain/02_ARTIFACT_MODEL.md`) — drafted, resolves prior gap where all six Core Domain services referenced an undefined artifact contract
 - Backend framework reversed to NestJS; database reversed to PostgreSQL
-- Brand Brain PRD Open Questions resolved and approved
-- Business Ontology Open Items resolved and approved
-- Database Design (`domain/04_DATABASE_DESIGN.md`) — approved
-- API Design (`domain/05_API_DESIGN.md`) — approved
+- Brand Brain PRD baseline Open Questions resolved; current integrated Engineering review pending
+- Business Ontology baseline Open Items resolved; current integrated Architecture/Engineering review pending
+- Database Design (`domain/04_DATABASE_DESIGN.md`) — maintained baseline; current integrated Architecture review pending
+- API Design (`domain/05_API_DESIGN.md`) — maintained baseline; current integrated Architecture review pending
 - Knowledge Import PRD drafted; current status Proposed — Pending Founder Approval (D-IMP-01/02/03), not approved
 - Design Foundations
 - Component Kit (drafted; fixes pending — see Sprint 1)

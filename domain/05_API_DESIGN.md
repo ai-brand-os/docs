@@ -199,6 +199,14 @@ All direct and nested Conversation, Message, Feedback, generation Artifact and m
 
 Every query is scoped by `organizationId` (and `brandId` where applicable) at the repository layer, not just the controller layer — matching `domain/02_ARTIFACT_MODEL.md`'s Security requirement that tenant isolation have no exceptions.
 
+### Frontend routing convention
+
+- In `/[local]/[orgId]/...`, the Organization ID is a navigation and context-reset key only. It never grants authorization. The server must authorize each request using current database membership and actual resource ownership, per [ADR-009](08_BACKEND_AUTH_AND_CONSTRAINTS_ADR.md).
+- Each MVP account has exactly one Organization under [ADR-005](#adr-005--single-organization-and-brand-per-account-in-mvp), so the Organization switcher is a static label. Organization switching and multi-org navigation are Phase 2.
+- If retained, `[local]` is a UI-locale routing segment only. It does not enable multilingual output or management. [ADR-015](14_KNOWLEDGE_QUALITY_AND_TAXONOMY_ADR.md) limits the MVP to one confirmed `primaryLanguage`.
+
+**Open question (needs Founder decision)** [D-ROUTE-01](../DECISION_REGISTER.md#d-route-01). Keep `[local]` in MVP routes or drop it until localisation is in scope?
+
 ---
 
 # Architectural Decisions

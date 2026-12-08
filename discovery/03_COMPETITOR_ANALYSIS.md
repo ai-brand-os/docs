@@ -540,6 +540,8 @@ It deserves continuous monitoring.
 
 # Comparative Matrix
 
+AI Brand OS ratings in these matrices are historical internal judgments.
+
 | Capability              | Jasper     | Copy.ai    | Writesonic | Writer     | AI Brand OS |
 | ----------------------- | ---------- | ---------- | ---------- | ---------- | ----------- |
 | AI Writing              | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐   | ⭐⭐⭐⭐   | ⭐⭐⭐⭐   | ⭐⭐⭐⭐    |
@@ -547,7 +549,7 @@ It deserves continuous monitoring.
 | Brand Voice             | ⭐⭐⭐⭐   | ⭐⭐⭐     | ⭐⭐       | ⭐⭐⭐⭐   | ⭐⭐⭐⭐⭐  |
 | Knowledge Base          | ⭐⭐⭐     | ⭐⭐       | ⭐⭐       | ⭐⭐⭐⭐   | ⭐⭐⭐⭐⭐  |
 | Persistent Brand Memory | ⭐⭐       | ⭐⭐       | ⭐         | ⭐⭐⭐     | ⭐⭐⭐⭐⭐  |
-| Multi-brand Support     | ⭐⭐⭐     | ⭐⭐       | ⭐         | ⭐⭐       | ⭐⭐⭐⭐⭐  |
+| Multi-brand Support     | ⭐⭐⭐     | ⭐⭐       | ⭐         | ⭐⭐       | ❌ Phase 2 (MVP: one Brand) |
 | AI Workspace            | ⭐⭐       | ⭐⭐⭐     | ⭐⭐       | ⭐⭐⭐     | ⭐⭐⭐⭐⭐  |
 | Marketing Workflow      | ⭐⭐⭐⭐   | ⭐⭐⭐⭐⭐ | ⭐⭐⭐     | ⭐⭐⭐     | ⭐⭐⭐      |
 | Collaboration           | ⭐⭐⭐⭐   | ⭐⭐⭐     | ⭐⭐       | ⭐⭐⭐⭐⭐ | ⭐⭐⭐      |
@@ -928,7 +930,7 @@ These are complementary but may overlap over time.
 | Publishing             | ⭐⭐⭐   | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐         | ⭐       | ⭐⭐⭐⭐   | ❌ MVP      |
 | Brand Memory           | ⭐⭐     | ⭐       | ⭐         | ⭐         | ⭐⭐       | ⭐⭐     | ⭐⭐⭐     | ⭐⭐⭐⭐⭐  |
 | Knowledge Graph        | ❌       | ❌       | ❌         | ❌         | ⭐⭐       | ❌       | ⭐⭐       | ⭐⭐⭐⭐⭐  |
-| Multi-brand            | ⭐⭐     | ⭐⭐     | ⭐⭐       | ⭐⭐       | ⭐⭐⭐     | ⭐⭐⭐   | ⭐⭐⭐⭐   | ⭐⭐⭐⭐⭐  |
+| Multi-brand            | ⭐⭐     | ⭐⭐     | ⭐⭐       | ⭐⭐       | ⭐⭐⭐     | ⭐⭐⭐   | ⭐⭐⭐⭐   | ❌ Phase 2 (MVP: one Brand) |
 | Collaboration          | ⭐⭐⭐   | ⭐⭐     | ⭐⭐       | ⭐⭐⭐     | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐      |
 | Marketing Intelligence | ⭐⭐     | ⭐       | ⭐         | ⭐         | ⭐⭐       | ⭐       | ⭐⭐⭐⭐   | ⭐⭐⭐⭐⭐  |
 
@@ -1413,7 +1415,7 @@ Completed
 
 # Next Document
 
-docs/04_POSITIONING.md
+[04_POSITIONING.md](04_POSITIONING.md)
 
 Objective:
 

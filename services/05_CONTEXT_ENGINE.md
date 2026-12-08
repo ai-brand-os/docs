@@ -59,7 +59,7 @@ The Context Engine is responsible for:
 - Business rule injection
 - Brand voice injection
 - Organization memory selection
-- Context compression
+- Bounded context selection
 - Context scoring
 - Prompt Context Artifact generation
 - Creating a Context Assembly Job
@@ -87,7 +87,7 @@ Accepted inputs:
 - Approved Knowledge Artifacts
 - Organization Memory
 - Business Rules
-- Conversation Context (Future)
+- Bounded authorized Conversation History (MVP, [ADR-016](../domain/15_CONVERSATION_CONTEXT_AND_HISTORY_ADR.md), pending D-AUD-01 review) supplied by the Workspace HistoryReader catalog. Inferred long-term conversation memory is future work.
 
 ---
 
@@ -134,7 +134,7 @@ Brand Voice Injection
 Memory Selection
         │
         ▼
-Context Compression
+Bounded Context Selection
         │
         ▼
 Prompt Context Artifact
@@ -223,7 +223,7 @@ Brand Voice Injection
 Memory Selection
         │
         ▼
-Context Compression
+Bounded Context Selection
         │
         ▼
 Context Validation
@@ -345,13 +345,13 @@ Select approved Knowledge Memory, bounded authorized Conversation History and at
 
 ---
 
-# Stage 8 — Context Compression
+# Stage 8 — Bounded Context Selection
 
 Purpose
 
-Reduce context size without losing important information.
+Fit context within budget while preserving the meaning of selected facts and turns.
 
-MVP uses bounded whole-fact/whole-turn selection, exact duplicate omission and safe failure; never silently summarize/merge/truncate business meaning or current request. Reviewed history budget drops oldest whole turns and stops at the first nonfitting newer turn. Compression quality is not measured or enabled by this contract. See ADR-016/015; no persistent summary fallback.
+Bounded context selection uses whole-fact and whole-turn selection, exact-duplicate omission and safe failure, with no summarisation. Preserve the current request and required facts intact. Conversation History selection (whole recent turns, pending D-AUD-01) walks newest to oldest and stops at the first turn that does not fit the reviewed budget. See ADR-016 and ADR-015.
 
 ---
 
@@ -503,7 +503,7 @@ The budget includes:
 - Maximum business rules
 - Maximum evidence references
 
-Context Compression is responsible for enforcing these limits.
+Bounded context selection enforces these limits.
 
 ---
 
@@ -533,7 +533,7 @@ Operational metrics include:
 
 - Retrieval latency
 - Ranking latency
-- Compression latency
+- Context selection latency
 - Context size
 - Context Quality Score
 - Context Assembly Success Rate
@@ -599,7 +599,8 @@ Included:
 - Brand Voice Injection
 - Knowledge Memory
 - Working Memory
-- Context Compression
+- Bounded context selection (whole-fact and whole-turn selection, exact-duplicate omission, safe failure; no summarisation)
+- Conversation History selection (whole recent turns, pending D-AUD-01)
 - Context Validation
 - Prompt Context Artifact generation
 
@@ -609,7 +610,7 @@ Included:
 
 Post-MVP:
 
-- Inferred long-term Conversation Memory/summaries (bounded stored Message history is MVP under ADR-016)
+- Inferred long-term conversation memory and summarisation (MVP uses bounded context selection and Conversation History selection of whole recent turns, pending D-AUD-01)
 - Organizational Memory
 - Adaptive Context Profiles
 - Predictive Retrieval

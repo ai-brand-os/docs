@@ -183,15 +183,21 @@ No cross-tenant access.
 
 # Queue Strategy
 
-Queues
+MVP queues per [ADR-010](../domain/09_LEAN_MVP_ARCHITECTURE_ADR.md)
 
-- AI Generation
-- Image Jobs
-- Video Jobs
-- Publishing
-- Notifications
 - Imports
-- Webhooks
+- Retries
+- Cleanup
+
+AI Generation dispatches directly from the API role unless backpressure measurements justify a queue.
+
+Future queues
+
+- Image Jobs — Phase 3/4 future, outside MVP
+- Video Jobs — Phase 3/4 future, outside MVP
+- Publishing — Phase 3/4 future, outside MVP
+- Notifications — Phase 3/4 future, outside MVP
+- Webhooks — Phase 3/4 future, outside MVP
 
 Heavy jobs must never block API requests.
 

@@ -10,15 +10,22 @@
 
 > Scope authority (2026-10-13): [MVP_SCOPE.md](../MVP_SCOPE.md). This document specifies intended behavior; design approval does not establish implementation. Historical decisions and long-term concepts do not expand MVP.
 
-Version: 1.4.0
+Version: 1.5.0
 
 Status: Active
 
-Last Updated: 2026-07-15
+Last Updated: 2026-07-22
 
 ---
 
 # Changelog
+
+## Version 1.5.0
+
+### Updated
+
+- Recorded Sprint 1 Authentication and Organizations implementation as complete and moved the three Technical Hardening tasks into In Progress alongside Customer Validation.
+- Kept Sprint 2 (Brand Brain) blocked on `869e3parv` and recorded the monitoring deferral and revisit trigger.
 
 ## Version 1.4.0
 
@@ -46,6 +53,7 @@ Last Updated: 2026-07-15
 - Registered `domain/02_ARTIFACT_MODEL.md` and `domain/03_BUSINESS_ONTOLOGY.md` as new P0 documents
 - Added Decision Log entries for Artifact Model and Business Ontology
 - Flagged PRD approval sequencing risk (AI Workspace PRD approved ahead of its dependency, Brand Brain PRD)
+  (historical label). Current integrated reviews are listed under [Documentation Status](#documentation-status).
 - Flagged broken cross-file references discovered during documentation review
 - Updated Immediate Next Steps to reflect current state
 
@@ -69,7 +77,7 @@ Historical sprint snapshot: delivery percentages, active sprint and implementati
 
 Project Phase
 
-Phase 1 — Architecture complete → entering Development (Sprint 1: Auth + Organizations)
+Phase 1 — Development (Sprint 1: Technical Hardening and Customer Validation)
 
 Project Health
 
@@ -95,7 +103,7 @@ Development — Foundation
 
 Objective
 
-Implement the platform foundation: Authentication and Organizations. The historical Sprint 0 drafting milestone does not establish current integrated approval; PRDs and engineering amendments still require the reviews in DECISION_REGISTER.md.
+Run Customer Validation interviews (`869e3parv`) alongside testing, CI/CD and security hardening for the Authentication and Organizations implementation recorded as complete in Sprint 1. Sprint 2 (Brand Brain) remains blocked on `869e3parv`. The Sprint 0 drafting milestone does not establish current integrated approval. PRDs and engineering amendments still require the reviews in [DECISION_REGISTER.md](../DECISION_REGISTER.md).
 
 ---
 
@@ -135,24 +143,22 @@ Excluded:
 - ✅ Market Research
 - ✅ Competitor Analysis
 - ✅ Positioning
-- ✅ Brand Brain PRD approval
-- ✅ AI Workspace PRD
-- ✅ Domain Model
-- ✅ Business Ontology Approved for Architecture & Engineering Design
-- ✅ Artifact Model approval
+- ✅ Brand Brain PRD — historical baseline recorded; current integrated Engineering review pending
+- ✅ AI Workspace PRD — historical baseline recorded; current integrated Engineering review pending
+- ✅ Domain Model — maintained baseline; current integrated review pending
+- ✅ Business Ontology — maintained baseline; current integrated review pending
+- ✅ Artifact Model — maintained baseline; current integrated review pending
 - ✅ Knowledge Engine service specs (4 services)
 - ✅ Context Engine spec
 - ✅ AI Orchestrator spec
-- ✅ Database Design
-- ✅ System Architecture / API Design
+- ✅ Database Design — maintained baseline; current integrated Architecture review pending
+- ✅ System Architecture / API Design — maintained baseline; current integrated Architecture review pending
 - ✅ Knowledge Import PRD (`03_KNOWLEDGE_IMPORT_PRD.md`)
 
 ---
 
 ## P1
 
-- Authentication implementation
-- Organizations implementation
 - Brand Management implementation
 - Knowledge Base implementation
 
@@ -181,14 +187,14 @@ Excluded:
 
 - Select task-management connector (Jira / Linear / ClickUp — note: ClickUp is already connected to the workspace)
 - Resolve Component Kit issues (border-radius standardization; error states → Ember token)
-- Authentication implementation
-- Organizations implementation
 
 ---
 
 ## In Progress
 
-_(empty at Sprint 1 start)_
+- Testing: Auth + Organizations multi-tenancy isolation suite (`869e7p33t`)
+- CI/CD: automated pipeline for lint, test and build (`869e7p34x`, waiting on `869e7p33t`)
+- Security hardening: Auth + multi-tenancy checklist (`869e7p35p`)
 
 ---
 
@@ -201,9 +207,9 @@ _(empty at Sprint 1 start)_
 - Product Discovery
 - Market Research
 - Competitor Analysis
-- Domain Model (Approved for Architecture & Engineering Design)
-- Business Ontology (Approved for Architecture & Engineering Design)
-- Artifact Model (Approved for Engineering Design)
+- Domain Model — maintained baseline; current integrated review pending
+- Business Ontology — maintained baseline; current integrated review pending
+- Artifact Model — maintained baseline; current integrated review pending
 - Brand Brain PRD (historical baseline approved; current revision Draft — Pending Engineering Review)
 - AI Workspace PRD (historical baseline recorded approved; current revision Draft — Pending Engineering Review)
 - Knowledge Import PRD (Proposed — Pending Founder Approval; D-IMP-01/02/03)
@@ -213,10 +219,12 @@ _(empty at Sprint 1 start)_
 - Knowledge Management Service spec
 - Context Engine spec
 - AI Orchestrator spec
-- Database Design (Approved)
-- API Design (Approved)
+- Database Design — maintained baseline; current integrated Architecture review pending
+- API Design — maintained baseline; current integrated Architecture review pending
 - Schema merge (Passes 1–3 → single `schema.prisma`); pass files retired
 - Fixed the five broken cross-file references (see Known Risks → Resolved)
+- Authentication implementation
+- Organizations implementation
 
 ---
 
@@ -297,10 +305,6 @@ Vector Database
 
 - Historical proposal: Qdrant; ADR-010 recommends bounded PostgreSQL retrieval first, pgvector only if needed, Qdrant conditional later.
 
-Storage
-
-- Cloudflare R2
-
 Product Strategy
 
 - Brand Brain First
@@ -309,11 +313,19 @@ MVP Strategy
 
 - Validate before Automation
 
+## Maintained baselines and proposals
+
+Storage
+
+- Private S3-compatible object storage; Cloudflare R2 is the proposed vendor behind an adapter ([ADR-010](../domain/09_LEAN_MVP_ARCHITECTURE_ADR.md)).
+
 Domain & Ontology
 
-- Domain Model finalized (`domain/01_DOMAIN_MODEL.md`)
-- Business Ontology Approved for Architecture & Engineering Design, entity types locked to Domain Model 1:1 (`domain/03_BUSINESS_ONTOLOGY.md`)
-- Artifact Model drafted, single base contract for all six Core Domain services (`domain/02_ARTIFACT_MODEL.md`)
+- Domain Model (`domain/01_DOMAIN_MODEL.md`) — maintained baseline; current integrated review pending
+- Business Ontology (`domain/03_BUSINESS_ONTOLOGY.md`) — maintained baseline; current integrated review pending. Entity types remain locked to Domain Model 1:1.
+- Artifact Model (`domain/02_ARTIFACT_MODEL.md`) — maintained baseline; current integrated review pending. It defines the single base contract for all six Core Domain services.
+- Database Design — maintained baseline; current integrated Architecture review pending
+- API Design — maintained baseline; current integrated Architecture review pending
 
 ---
 
@@ -438,6 +450,8 @@ The three schema pass files were merged into a single `schema.prisma`. Required 
 
 Sprint 1 documentation correction pass applied: AI Workspace PRD → v1.1.1 (status markers, State Management split into per-Message + Conversation lifecycles, Related Documents); Domain Model status reconciled to a single approved marker; all five broken cross-file references fixed.
 
+(historical label) Current integrated review is pending. See [DECISION_REGISTER.md](../DECISION_REGISTER.md).
+
 Sprint 0 closed (planning and architecture documentation complete); Sprint 1 (Authentication + Organizations) opened.
 
 ---
@@ -472,7 +486,32 @@ The Organization Switcher's context-reset behavior needs a single unambiguous so
 
 Follow-up
 
-Confirm whether this belongs in `domain/05_API_DESIGN.md` (frontend routing convention alongside the Multi-Tenancy section) or in a separate frontend architecture document that does not exist yet. Not actioned here — the API Design endpoint list was explicitly out of scope for this change.
+Resolved in [API Design — Frontend routing convention](../domain/05_API_DESIGN.md#frontend-routing-convention). The placement follow-up is complete. The `[local]` segment remains an open Founder decision.
+
+---
+
+## 2026-07-22
+
+**Decision**
+
+Opened a parallel Technical Hardening workstream alongside the Customer Validation interviews (`869e3parv`). Three High priority tasks were created in Sprint 1 list `901219343892`:
+
+- `869e7p33t` — Testing: Auth + Organizations multi-tenancy isolation suite
+- `869e7p34x` — CI/CD: automated pipeline for lint, test and build (waiting on `869e7p33t`)
+- `869e7p35p` — Security hardening: Auth + multi-tenancy checklist
+
+**Reason**
+
+The Sprint 1 record showed nine of ten tasks complete, with only the Customer Validation interview gate open. The Founder asked to advance technical work alongside interviews. This is a deliberate exception that allows non-feature hardening while the Customer Validation gate is open and leaves the Sprint 2 (Brand Brain) gate on `869e3parv` in place. Hardening the existing modules is useful regardless of the validation outcome and preserves the scope protected by the “Building Too Much Before Validation” risk. [ADR-009](../domain/08_BACKEND_AUTH_AND_CONSTRAINTS_ADR.md) still describes authentication as a planned contract, so these tasks verify and harden what exists without claiming a reviewed provider.
+
+**Scope**
+
+- IN: automated tests, the CI/CD pipeline and security review of Authentication and Organizations.
+- OUT: Brand or Brand Brain module work, Sprint 2 endpoint implementation, deployment or hosting decisions, and monitoring or observability setup.
+
+**Deferred**
+
+Monitoring and observability setup is deferred until Public Beta or real traffic. Recheck at the first external user session or when the CI/CD task lands, whichever comes first. The trigger prompts a review before any setup starts.
 
 ---
 
@@ -495,6 +534,8 @@ Core Domain service specs and foundational architecture documents (Domain Model,
 Status Update (2026-07-07)
 
 Historical milestone claim (superseded as a current sign-off inventory; see DECISION_REGISTER.md): Sprint 0 closed. All P0 planning, product, and architecture documents were recorded as approved (Domain Model, Business Ontology, Artifact Model, Brand Brain PRD, AI Workspace PRD, Knowledge Import PRD, Database Design, API Design). Schema merged into a single `schema.prisma`; the three pass files retired. All five broken cross-file references fixed. Sprint 1 (Authentication + Organizations) opened.
+
+(historical label) See [Documentation Status](#documentation-status) for current reviews.
 
 ---
 
@@ -587,7 +628,7 @@ AI
 | Project Bible                | Maintained baseline; current integrated review pending                              |
 | Product Bible                | Maintained baseline; current integrated review pending                              |
 | Engineering Bible            | Working engineering specification; ADR-010 review pending                              |
-| Execution Bible              | ✅ Updated (v1.4.0)                               |
+| Execution Bible              | ✅ Updated (v1.5.0, 2026-07-22)                    |
 | AI Memory                    | Maintained baseline; current integrated review pending                                       |
 | Product Discovery            | Historical draft completed; empirical validation pending                                      |
 | Market Research              | Historical draft completed; empirical validation pending                                      |
@@ -613,15 +654,11 @@ AI
 
 # Immediate Next Steps
 
-1. Select the task-management connector for Sprint 1 tracking (ClickUp is
-   already connected to the workspace).
-2. Resolve outstanding Component Kit issues (border-radius standardization;
-   error states → Ember token).
-3. Begin Authentication implementation.
-4. Begin Organizations implementation.
-
-(Sprint 0 planning/design work — Database Design, API Design, Knowledge
-Import PRD, and the five broken cross-file references — is complete.)
+1. Conduct Customer Validation interviews (`869e3parv`).
+2. Run the Authentication and Organizations multi-tenancy isolation suite (`869e7p33t`).
+3. Set up the CI/CD pipeline for lint, test and build (`869e7p34x`, waiting on `869e7p33t`).
+4. Work through the Authentication and multi-tenancy security hardening checklist (`869e7p35p`).
+5. Resolve the Component Kit issues (border-radius standardization and error states → Ember token).
 
 ---
 
@@ -640,12 +677,16 @@ Decision
 Brand Brain PRD approved for Engineering Design. All four Open Questions
 resolved in-session with Founder.
 
+(historical label) The current integrated PRD revision remains Draft — Pending Engineering Review.
+
 ---
 
 Decision
 
 Business Ontology approved for Architecture & Engineering Design. All
 three Open Items resolved in-session with Founder.
+
+(historical label) The current integrated Architecture/Engineering review remains pending.
 
 ## 2026-07-02 (continued, part 4)
 
@@ -676,43 +717,6 @@ The three documentation gaps flagged in `domain/04_DATABASE_DESIGN.md` have been
 **Expected Impact**  
 Historical outcome of that correction pass: its three named gaps were closed. Current policy/configuration/migration and service-contract issues remain open as classified in DOCUMENTATION_CHANGELOG.md; this entry is not a claim that every later issue is resolved.
 
----
-# SESSION PATCH — 2026-07-22
-
-Apply to: `BIBLE/04_EXECUTION_BIBLE.md`
-Merge into Decision Log + Sprint Tasks, then discard this file (per Single-Source-of-Truth discipline).
-
----
-
-## Decision Log Entry
-
-**Decision**
-Opened a parallel "Technical Hardening" workstream, running alongside the Customer Validation interviews (`869e3parv`). Scope is strictly non-feature: automated testing, CI/CD, and security review of what's already built (Auth + Organizations). Three tasks created in Sprint 1 list (`901219343892`):
-
-- `869e7p33t` — Testing: Auth + Organizations multi-tenancy isolation suite (High)
-- `869e7p34x` — CI/CD: automated pipeline, lint + test + build (High, waiting_on `869e7p33t`)
-- `869e7p35p` — Security hardening: Auth + multi-tenancy checklist (High)
-
-**Reason**
-All Sprint 1 feature tasks are complete (9/10; only the interview-gate task remains open). Founder asked to move technical work forward in parallel with interviews. The only feature-shaped work left is Sprint 2 (Brand Brain), which is explicitly gated by the Customer Validation decision (`869e3parv`) and cannot proceed without violating that gate and the "Building Too Much Before Validation" risk already logged as High. Testing, CI/CD, and security hardening on Auth/Organizations are architecturally sound to do now regardless of validation outcome — they harden what's already built rather than extend product scope, so they carry none of the beachhead-market risk the gate exists to protect against.
-
-**Scope boundary (explicit)**
-- IN: tests, pipeline, security review of Auth + Organizations modules
-- OUT: any Brand/Brand Brain module work, any Sprint 2 endpoint implementation, deployment/hosting decisions, monitoring/observability (deferred — see below)
-
-**Deferred, with trigger**
-Monitoring/observability setup — deferred until Public Beta / real traffic exists. Revisit trigger: first external user session, or CI/CD task landing (whichever comes first should prompt a re-check, not an automatic start).
-
----
-
-## Sprint Tasks — Update
-
-Move to **In Progress** (Sprint 1 list, parallel to Customer Validation):
-- Testing: Auth + Organizations multi-tenancy isolation suite
-- CI/CD: automated pipeline (lint + test + build)
-- Security hardening: Auth + multi-tenancy checklist
-
-No change to Sprint 2 gate status — still blocked on `869e3parv`.
 ---
 
 END OF DOCUMENT

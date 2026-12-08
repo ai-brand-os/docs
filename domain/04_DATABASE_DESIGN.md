@@ -92,6 +92,8 @@ Where a defensible choice exists between "more correct, more complex" (e.g., DB 
 
 # Schema Overview
 
+The three passes account for 17 baseline tables (6, 7 and 4). The addition of `BrandBrainRevision` below brings this overview to 18 tables (6, 8 and 4).
+
 ## Pass 1 — Platform Services + Brand
 
 | Table | Purpose |
@@ -108,6 +110,7 @@ Where a defensible choice exists between "more correct, more complex" (e.g., DB 
 | Table | Purpose |
 | --- | --- |
 | `artifacts` | Single polymorphic table implementing all 8 ArtifactType discriminators (seven numbered catalog families) from `02_ARTIFACT_MODEL.md`. Discriminated by `artifactType`, payload in JSONB. |
+| `brand_brain_revisions` | `BrandBrainRevision` records immutable approved revision metadata, snapshot references, completeness and history. `Brand.currentRevisionId` identifies the current revision. |
 | `products` | Current validated Product state. |
 | `services` | Current validated Service state. |
 | `audiences` | Current validated Audience state. |
@@ -264,9 +267,8 @@ Initial design baseline; production readiness was not verified. Original Databas
 
 Defines:
 
-- Full schema overview across 3 passes (14 tables)
-- 6 Architectural Decisions, including the two decisions that deviate from
-  a literal reading of `02_AI_WORKSPACE_PRD.md`
+- Schema overview across 3 passes (17 previously listed tables, plus `BrandBrainRevision` for a total of 18)
+- ADR-001 to ADR-009 (see below), including the two decisions that deviate from a literal reading of `02_AI_WORKSPACE_PRD.md`
 - Historical three documentation gaps later fixed; current open/superseded items are classified in DOCUMENTATION_CHANGELOG.md
 - MVP scope and deferred items, cross-referenced to Business Ontology
   Reserved entity types and Product Bible Phase 2+ roadmap

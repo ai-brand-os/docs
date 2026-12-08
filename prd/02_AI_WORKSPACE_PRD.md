@@ -8,7 +8,7 @@ Document: **02_AI_WORKSPACE_PRD.md**
 
 Version
 
-1.2.0 — integrated working revision
+1.2.1 — integrated working revision
 
 Status
 
@@ -22,7 +22,7 @@ Priority
 
 P0
 
-Last Updated: 2026-10-13 (audit date; historical baseline records retained)
+Last Updated: 2026-12-08 (documentation reconciliation)
 
 ---
 
@@ -522,10 +522,9 @@ The user submits a natural language request.
 
 ### Acceptance Criteria
 
-- Request is accepted.
+- Request is accepted and persisted by Workspace and handed to the AI Orchestrator, which requests context from the Context Engine. The Context Engine accepts requests only from the AI Orchestrator.
 - Loading state appears immediately.
 - Duplicate submission is prevented.
-- Request is forwarded to the Context Engine.
 
 ---
 
@@ -649,19 +648,19 @@ Every conversation belongs to exactly one Brand.
 
 ## BR-003
 
-Every AI request must pass through the Context Engine.
+The AI Orchestrator requests context from the Context Engine for every AI request. The Context Engine accepts requests only from the AI Orchestrator.
 
 ---
 
 ## BR-004
 
-Every AI request must be executed through the AI Orchestrator.
+Workspace hands each accepted, persisted AI request to the AI Orchestrator for execution.
 
 ---
 
 ## BR-005
 
-The Workspace never accesses Brand Brain directly.
+The Workspace never reads or writes Brand Brain business data directly. Pinning the approved revision at acceptance goes through the Brand/Knowledge Management application services, per [ADR-016](../domain/15_CONVERSATION_CONTEXT_AND_HISTORY_ADR.md#revision-pinning-and-prompt-trust).
 
 ---
 
@@ -1178,6 +1177,14 @@ Defines:
 - Recorded that switching Organization is a full context reset, not a
   partial state update.
 
+## Version 1.2.0
+
+- Integrated working revision from the 2026-10-13 audit. Engineering review remains pending under D-REV-02, with integrated dependency and release gates disclosed.
+
+## Version 1.2.1
+
+- Clarified the Workspace → AI Orchestrator → Context Engine request path and approved-revision pinning through the Brand/Knowledge Management application services.
+
 ---
 
 # Status
@@ -1186,9 +1193,9 @@ Draft — Pending Engineering Review (D-REV-02; integrated dependency and releas
 
 Version
 
-1.2.0 — integrated working revision
+1.2.1 — integrated working revision
 
-Effective Working-Revision Date
+Integrated Baseline Audit Date
 
 2026-10-13 (not an approval date)
 

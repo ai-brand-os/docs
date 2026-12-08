@@ -494,7 +494,8 @@ Minimum audit fields:
 - Timestamp
 - Correlation ID
 - Source References
-- Confidence Scores
+
+For Stages 4 and 5, Confidence Scores are optional audit metadata. They never gate duplicate or conflict handling or approval.
 
 Audit records are append-only.
 
@@ -603,13 +604,11 @@ Correct extraction does not imply trustworthy knowledge.
 
 ---
 
-## ADR-005
-
-Source Categorical source-policy acceptability may inform proposed support checks; no numeric trust coefficient.
+## ADR-005 — Source trust is a categorical, reviewed source-policy assessment, not a numeric coefficient
 
 Reason:
 
-Different sources have different levels of reliability, and trust should evolve over time.
+Reviewed source policy may inform proposed support checks. Dynamic reputation or learning is future work and requires empirical evaluation.
 
 ---
 
@@ -622,8 +621,8 @@ Included:
 - Ontology validation
 - Duplicate detection
 - Conflict detection
-- Static Trust Score
-- Knowledge Confidence calculation
+- Categorical source-policy assessment (disabled/UNASSESSED until reviewed, D-KQ-04). Numeric `sourceTrustScore` stays null/null.
+- Knowledge Confidence (proposed `support-checks/1.0.0`, default `NOT_EVALUATED` pending D-KQ-04)
 - Policy Engine (deterministic eligibility or rejection; Auto Approve means eligible, not persisted)
 - Single-owner human review and approval before authoritative persistence
 - Versioning
@@ -658,7 +657,7 @@ The Knowledge Management Service is complete when:
 - Audit records are complete.
 - Required projections and approved snapshot/head agree atomically.
 - Policy Engine governs every approval decision.
-- Knowledge Confidence is calculated consistently.
+- The Knowledge Confidence formula is specified, versioned and disabled by default. When enabled, results are append-only and replayable.
 - Domain events are emitted successfully.
 - Documentation is synchronized.
 - Every governance request produces exactly one traceable governance record.

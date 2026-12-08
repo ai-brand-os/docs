@@ -365,6 +365,14 @@ The 2026-07-01/02 baseline scope/design decisions and resolved tone/taxonomy/com
 
 ---
 
+# Version History
+
+## Version 1.2.0
+
+- Integrated working revision from the 2026-10-13 audit. The historical baseline approval is retained, with Engineering review (D-REV-01) and Founder import decisions (D-IMP-01/02/03) pending.
+
+---
+
 # END OF DOCUMENT
 
 

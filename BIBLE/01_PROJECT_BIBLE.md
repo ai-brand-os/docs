@@ -40,7 +40,9 @@ If any future decision conflicts with this document, this document takes precede
 
 # Mission
 
-Build the AI that permanently understands a business.
+“Build the AI that permanently understands a business.”
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 AI Brand OS exists to eliminate repetitive context, fragmented knowledge, and inconsistent AI interactions by creating a persistent intelligence layer for every organization.
 
@@ -78,15 +80,19 @@ AI Brand OS does not compete as:
 - a marketing automation platform
 - a ChatGPT alternative
 
-AI Brand OS competes as:
+Proposed positioning
 
-The AI that permanently understands your business.
+“The AI that permanently understands your business.”
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 Internally, the platform is categorized as a Brand Intelligence Platform.
 
-Externally, the customer promise is simple:
+Proposed external tagline
 
 "Your AI never starts from zero again."
+
+Proposed messaging, not a delivered guarantee; the MVP retains Owner-approved knowledge only and has no automatic learning (see COMPETITIVE_STRATEGY.md safe wording).
 
 ---
 
@@ -393,33 +399,33 @@ The expected product evolution is:
 
 Phase 1
 
-Business Understanding
+MVP
 
 ↓
 
 Phase 2
 
-Knowledge Platform
+Portability and Team Collaboration
 
 ↓
 
 Phase 3
 
-Marketing Workspace
+Marketing Intelligence
 
 ↓
 
 Phase 4
 
-Marketing Intelligence
+AI Automation
 
 ↓
 
 Phase 5
 
-Business Operating System
+Business Intelligence Platform
 
-The roadmap should respect this sequence.
+The roadmap should respect this sequence. See [Product Bible roadmap](02_PRODUCT_BIBLE.md#product-roadmap) for phase contents.
 
 ---
 
